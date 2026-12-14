@@ -1,25 +1,25 @@
 configuration:
   password:
-    name: Password of the « admin » account
-    description: At least 8 characters. RustNVR's administrator account, asked for when the panel opens (other accounts are created in RustNVR, Settings → Accounts).
+    name: Password for the "admin" account
+    description: At least 8 characters. RustNVR's administrator account, requested when opening the panel (additional accounts can be created in RustNVR under Settings → Accounts).
   mqtt_enabled:
     name: MQTT
-    description: Sends the cameras, detections and buttons to Home Assistant over MQTT (automatic discovery).
+    description: Sends cameras, detections, and buttons to Home Assistant via MQTT (automatic discovery).
   mqtt_host:
     name: MQTT broker address
-    description: Empty, the Mosquitto of Home Assistant, with its account given automatically. Otherwise, the address of another broker (for example 192.168.1.20).
+    description: Leave empty to use Home Assistant's Mosquitto broker with its credentials automatically. Otherwise, enter the address of another broker (for example 192.168.1.20).
   mqtt_port:
     name: Broker port
-    description: Usually 1883. Ignored with the Mosquitto of Home Assistant.
+    description: Usually 1883. Ignored when using Home Assistant's Mosquitto broker.
   mqtt_username:
-    name: MQTT user
-    description: Only with a broker address given.
+    name: MQTT username
+    description: Only used when a custom broker address is provided.
   mqtt_password:
     name: MQTT password
-    description: Only with a broker address given.
+    description: Only used when a custom broker address is provided.
   mqtt_client_id:
-    name: Client id
-    description: Unique on the broker. Another RustNVR on the same broker usually uses « rustnvr »; two clients with the same id keep throwing each other out.
+    name: Client ID
+    description: Must be unique on the broker. Another RustNVR instance on the same broker usually uses "rustnvr"; two clients with the same ID will repeatedly disconnect each other.
   mqtt_topic_prefix:
     name: Topic prefix
-    description: Start of the MQTT topics (rustnvr-ha/<camera>/…). Different from another RustNVR's on the same broker.
+    description: Prefix for MQTT topics (rustnvr-ha/<camera>/…). Should differ from any other RustNVR instance on the same broker.

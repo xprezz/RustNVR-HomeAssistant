@@ -1,27 +1,31 @@
-# Journal des versions
+# Changelog
+
+## 1.2.1
+
+- Translated add-on metadata, documentation, logs, and ingress error pages to
+  English.
 
 ## 1.2.0
 
-- L'app a déménagé dans le dépôt
-  [RustNVR-HomeAssistant](https://github.com/Guiyomee/RustNVR-HomeAssistant),
-  avec l'app « RustNVR » (RustNVR dans Home Assistant). Rien ne change dans
-  son fonctionnement.
+- Moved the app to the
+  [RustNVR-HomeAssistant](https://github.com/xprezz/RustNVR-HomeAssistant)
+  repository alongside the "RustNVR" app (RustNVR running inside Home
+  Assistant). No functional changes.
 
 ## 1.1.0
 
-- Le panneau apparaît aussi pour les comptes Home Assistant qui ne sont pas
-  administrateurs. L'app ne l'ouvre que si RustNVR demande une connexion
-  (les droits sont ceux du compte RustNVR, par exemple « lecteur ») ; sinon
-  une page explique comment faire. Option `users` pour n'autoriser que
-  certains comptes Home Assistant ; un compte refusé voit son nom
-  d'utilisateur, à recopier dans la liste.
-- Option `page` : la page ouverte par le panneau (vue d'ensemble, mur
-  d'écrans, événements, images ou lecture).
-- **À savoir avant la mise à jour** : si RustNVR n'a aucun compte, le
-  panneau reste fermé tant qu'un compte n'y est pas créé (ou que `users`
-  n'est pas rempli).
+- The panel now appears for non-administrator Home Assistant users as well. The
+  app only opens it if RustNVR requires a login (permissions are governed by
+  the RustNVR account, such as "viewer"); otherwise an informational page
+  explains how to configure access. Added the `users` option to restrict access
+  to specific Home Assistant accounts; denied users see their username on the
+  refusal page so it can be copied into the list.
+- Added the `page` option to choose the page opened by the panel (overview,
+  video wall, events, images, or playback).
+- **Before updating**: if RustNVR has no accounts configured, the panel stays
+  closed until an account is created in RustNVR (or `users` is populated).
 
 ## 1.0.0
 
-- Première version : l'interface de RustNVR dans la barre latérale de Home
-  Assistant (ingress), RustNVR tournant sur une autre machine.
+- Initial release: displays the RustNVR interface in the Home Assistant
+  sidebar (ingress) when RustNVR runs on another machine.

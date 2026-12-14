@@ -1,19 +1,21 @@
-# Journal des versions
+# Changelog
 
-La version de l'app suit celle de RustNVR (voir le
-[CHANGELOG de RustNVR](https://github.com/Guiyomee/RustNVR/blob/main/CHANGELOG.md)).
+The app version tracks RustNVR releases (see the
+[RustNVR CHANGELOG](https://github.com/xprezz/RustNVR/blob/main/CHANGELOG.md)).
+
+## 2026.12.01-1
+
+- Translated add-on metadata, documentation, and startup logs to English.
 
 ## 2026.12.01
 
-- RustNVR 2026.12.01 : IA sur la puce graphique Intel, sur Google Coral et
-  sur carte NVIDIA (en test), statistiques, redémarrage depuis l'interface,
-  moins de faux mouvements la nuit, caméras masquées de l'accueil, capteur
-  « Personnes », moins de mémoire et de nombreuses corrections (voir son
-  CHANGELOG).
+- RustNVR 2026.12.01: AI acceleration on Intel GPUs, Google Coral, and NVIDIA
+  cards (experimental), statistics, restart from the web interface, fewer false
+  nighttime motion events, hiding cameras from the home screen, "People"
+  sensor, lower memory usage, and numerous fixes (see the RustNVR CHANGELOG).
 
 ## 2026.11.11
 
-- Première version : RustNVR dans Home Assistant (x86-64 et ARM 64 bits),
-  interface dans la barre latérale (ingress), enregistrements dans
-  `/media/rustnvr`, MQTT branché sur le broker de Home Assistant au premier
-  démarrage.
+- Initial release: RustNVR inside Home Assistant (x86-64 and ARM 64-bit),
+  sidebar interface (ingress), recordings in `/media/rustnvr`, and MQTT
+  automatically connected to Home Assistant's broker on first start.

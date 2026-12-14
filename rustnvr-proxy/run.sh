@@ -6,11 +6,11 @@ server=$(bashio::config 'server')
 server=${server%/}
 # Only scheme://host[:port]: the value goes into the nginx configuration.
 if [[ ! ${server} =~ ^https?://[A-Za-z0-9._-]+(:[0-9]+)?$ && ! ${server} =~ ^https?://\[[0-9A-Fa-f:.]+\](:[0-9]+)?$ ]]; then
-    bashio::exit.nok "server : adresse de RustNVR attendue, par exemple http://192.168.1.10:8080 (sans chemin), reçu « ${server} »"
+    bashio::exit.nok "server: expected a RustNVR address, for example http://192.168.1.10:8080 (without a path), got \"${server}\""
 fi
 
 printf 'proxy_pass %s;\n' "${server}" > /etc/nginx/rustnvr-server.conf
-bashio::log.info "Interface de RustNVR : ${server}"
+bashio::log.info "RustNVR interface: ${server}"
 
 # Page the panel opens on: the root of the interface goes there. Only the
 # values of the schema's list reach nginx.
@@ -23,7 +23,7 @@ case "$(bashio::config 'page')" in
 esac
 if [[ -n ${page} ]]; then
     printf 'location = / {\n    absolute_redirect off;\n    return 302 $http_x_ingress_path%s;\n}\n' "${page}" > /etc/nginx/rustnvr-home.conf
-    bashio::log.info "Page d'accueil du panneau : ${page}"
+    bashio::log.info "Panel home page: ${page}"
 else
     : > /etc/nginx/rustnvr-home.conf
 fi
@@ -37,7 +37,7 @@ users=()
 while IFS= read -r u; do
     [[ -z ${u} ]] && continue
     if [[ ! ${u} =~ ^[A-Za-z0-9._@-]+$ ]]; then
-        bashio::exit.nok "users : nom de compte Home Assistant attendu (lettres, chiffres, . _ @ -), reçu « ${u} »"
+        bashio::exit.nok "users: expected a Home Assistant username (letters, digits, . _ @ -), got \"${u}\""
     fi
     users+=("${u,,}")
 done < <(bashio::config 'users')
@@ -69,14 +69,14 @@ apply_state() {
 
 if (( ${#users[@]} > 0 )); then
     write_access 1
-    bashio::log.info "Comptes Home Assistant autorisés : ${users[*]}"
+    bashio::log.info "Allowed Home Assistant users: ${users[*]}"
 else
     state=$(login_state)
     apply_state "${state}"
     case "${state}" in
-        open) bashio::log.info "Panneau ouvert à tous les comptes Home Assistant ; RustNVR demande une connexion" ;;
-        closed) bashio::log.warning "RustNVR n'a pas de comptes : le panneau reste fermé. Créez un compte administrateur dans RustNVR, ou listez les comptes autorisés dans « users »" ;;
-        *) bashio::log.warning "RustNVR injoignable à ${server} ; nouvel essai toutes les 30 s" ;;
+        open) bashio::log.info "Panel open to all Home Assistant users; RustNVR requires login" ;;
+        closed) bashio::log.warning "RustNVR has no accounts configured: panel remains closed. Create an administrator account in RustNVR, or list allowed accounts in \"users\"" ;;
+        *) bashio::log.warning "RustNVR unreachable at ${server}; retrying every 30 s" ;;
     esac
     # Accounts can be created (or removed) later in RustNVR. Started from a
     # subshell that exits at once, so that the loop is not a child of nginx
@@ -89,9 +89,9 @@ else
             apply_state "${state}"
             nginx -s reload 2> /dev/null || true
             if [[ ${state} == open ]]; then
-                bashio::log.info "RustNVR demande maintenant une connexion : panneau ouvert à tous les comptes Home Assistant"
+                bashio::log.info "RustNVR now requires login: panel open to all Home Assistant users"
             else
-                bashio::log.warning "RustNVR n'a plus de comptes : panneau fermé"
+                bashio::log.warning "RustNVR no longer has accounts configured: panel closed"
             fi
         done
     ) & )

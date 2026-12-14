@@ -1,76 +1,71 @@
 # RustNVR
 
-**BETA** : première version publique de cette app ; dites-nous ce qui ne va
-pas ([Discord](https://discord.gg/6aDKTM6pXY), issues du dépôt ou forum HACF).
+**BETA**: first public release of this app; please report any issues on
+[Discord](https://discord.gg/6aDKTM6pXY) or in the repository issues.
 
-RustNVR tourne dans Home Assistant et son interface s'ouvre dans la barre
-latérale (panneau « RustNVR »). Les vidéos sont enregistrées telles que la
-caméra les envoie, sans réencodage : peu de processeur, même sur un mini-PC.
+RustNVR runs inside Home Assistant and its interface opens in the sidebar
+("RustNVR" panel). Videos are recorded directly as sent by the camera, without
+re-encoding: low CPU usage, even on a mini-PC.
 
-Pour un mini-PC, un NUC ou une VM (x86-64), et un Raspberry Pi 4 ou 5 (ARM
-64 bits). Sur un Raspberry Pi, enregistrez sur un disque USB ou un NAS
-plutôt que sur la carte SD, et prenez un petit modèle de reconnaissance
-d'objets (YOLOX-nano ou YOLOX-s).
+Supported on mini-PCs, NUCs, or VMs (x86-64), as well as Raspberry Pi 4 or 5
+(ARM 64-bit). On a Raspberry Pi, record to a USB drive or NAS rather than the
+SD card, and pick a lightweight object detection model (YOLOX-nano or YOLOX-s).
 
-Si RustNVR tourne déjà sur une autre machine (Docker, Proxmox), n'installez
-pas cette app : l'app **RustNVR Proxy** affiche son interface dans Home
-Assistant.
+If RustNVR is already running on another machine (Docker, Proxmox), do not
+install this app: use **RustNVR Proxy** instead to display its interface in
+Home Assistant.
 
-## Démarrer
+## Getting started
 
-1. Onglet **Configuration** : choisissez le mot de passe du compte
-   **admin** de RustNVR (8 caractères au moins), puis enregistrez.
-2. Démarrez l'app et cochez **Afficher dans la barre latérale**.
-3. Ouvrez le panneau **RustNVR**, connectez-vous avec `admin` et ce mot de
-   passe, puis ajoutez vos caméras (Caméras → Ajouter, ou « Rechercher sur
-   le réseau »).
+1. Open the **Configuration** tab, set a password for the RustNVR **admin**
+   account (at least 8 characters), and save.
+2. Start the app and enable **Show in sidebar**.
+3. Open the **RustNVR** panel, sign in with `admin` and your password, and add
+   your cameras (Cameras → Add, or "Scan network").
 
-Chaque personne qui ouvre le panneau se connecte à RustNVR avec son propre
-compte : créez des comptes « lecteur » (Paramètres → Comptes) pour ceux qui
-doivent seulement regarder.
+Everyone who opens the panel signs into RustNVR with their own account: create
+"viewer" accounts (Settings → Accounts) for users who should only watch.
 
-## Où vont les fichiers
+## Where files are stored
 
-| Quoi | Où |
+| What | Where |
 | --- | --- |
-| Enregistrements | `/media/rustnvr` (dossier « Médias » de Home Assistant) |
-| Base de données, vignettes, extraits | dans l'app (`/data/rustnvr`, compris dans les sauvegardes de l'app) |
-| Configuration (`config.toml`, réglages faits dans l'interface) | le dossier de l'app, `/addon_configs/<…>_rustnvr` |
+| Recordings | `/media/rustnvr` (Home Assistant "Media" folder) |
+| Database, thumbnails, clips | Inside the app (`/data/rustnvr`, included in app backups) |
+| Configuration (`config.toml`, settings made in the UI) | The app's config folder, `/addon_configs/<…>_rustnvr` |
 
-Les enregistrements ne sont **pas** dans les sauvegardes de Home Assistant
-(ils sont dans `/media`). Pour enregistrer sur un NAS : ajoutez-le dans
-Home Assistant (Paramètres → Système → Stockage → Stockage réseau, usage
-« Médias »), puis choisissez son dossier `/media/<nom>` comme destination
-dans RustNVR (Paramètres → Stockage).
+Recordings are **not** included in Home Assistant backups (they live in
+`/media`). To record to a NAS: add it in Home Assistant (Settings → System →
+Storage → Network storage, usage "Media"), then choose its `/media/<name>`
+folder as a destination in RustNVR (Settings → Storage).
 
 ## MQTT
 
-Réglé dans l'onglet **Configuration** de l'app (pas dans Paramètres → MQTT
-de RustNVR : l'app le réécrit à chaque démarrage).
+Configured in the app's **Configuration** tab (not in RustNVR's Settings →
+MQTT: the app rewrites it on every start).
 
-| Option | Valeur |
+| Option | Value |
 | --- | --- |
-| `mqtt_enabled` | MQTT activé (par défaut) ou coupé. |
-| `mqtt_host` | Vide : le **Mosquitto de Home Assistant**, avec son compte donné automatiquement. Sinon, l'adresse d'un autre broker. |
-| `mqtt_port`, `mqtt_username`, `mqtt_password` | Pour un autre broker seulement. |
-| `mqtt_client_id` | `rustnvr-ha` par défaut. Unique sur le broker : un autre RustNVR utilise en général `rustnvr`, et deux clients au même identifiant s'éjectent sans arrêt. |
-| `mqtt_topic_prefix` | `rustnvr-ha` par défaut : les sujets `rustnvr-ha/<caméra>/…`, à part de ceux d'un autre RustNVR. |
+| `mqtt_enabled` | Enables (default) or disables MQTT. |
+| `mqtt_host` | Leave empty to use **Home Assistant's Mosquitto** broker with credentials supplied automatically. Otherwise, enter another broker's address. |
+| `mqtt_port`, `mqtt_username`, `mqtt_password` | Only used for a custom broker. |
+| `mqtt_client_id` | `rustnvr-ha` by default. Must be unique on the broker: another RustNVR typically uses `rustnvr`, and two clients with the same ID will repeatedly disconnect each other. |
+| `mqtt_topic_prefix` | `rustnvr-ha` by default: topics under `rustnvr-ha/<camera>/…`, kept separate from another RustNVR instance. |
 
-Capteurs, détections et boutons des caméras arrivent dans Home Assistant par
-la découverte MQTT.
+Camera sensors, detections, and buttons appear in Home Assistant via MQTT
+auto-discovery.
 
-## Réseau
+## Network
 
-- L'interface passe par Home Assistant (ingress) : aucun port à ouvrir.
-- Onglet **Réseau** de l'app : le port **8080** ouvre aussi l'interface
-  directement (`http://<home-assistant>:8080`, en HTTP, non chiffré), et
-  le port **8554** la republication RTSP des caméras si elle est activée
-  dans RustNVR (Paramètres → Réseau).
-- La découverte ONVIF (multicast) ne passe pas depuis l'app : si une caméra
-  n'apparaît pas dans « Rechercher sur le réseau », donnez son adresse à la
-  main.
+- The interface is served through Home Assistant (ingress): no port needs to be
+  opened.
+- In the app's **Network** tab: port **8080** also exposes the interface
+  directly (`http://<home-assistant>:8080`, plain HTTP), and port **8554**
+  exposes RTSP camera restreaming if enabled in RustNVR (Settings → Network).
+- ONVIF multicast discovery does not pass through the app container: if a
+  camera does not appear under "Scan network", enter its address manually.
 
-## Mises à jour
+## Updates
 
-La version de l'app suit celle de RustNVR. La mise à jour garde la
-configuration, les comptes et les enregistrements.
+The app version follows RustNVR releases. Updating preserves your
+configuration, accounts, and recordings.

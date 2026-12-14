@@ -1,10 +1,10 @@
 name: RustNVR
-version: "2026.12.01"
+version: "2026.12.01-1"
 # Shown as experimental in the app store: the first public version (beta).
 stage: experimental
 slug: rustnvr
-description: Enregistreur vidéo pour caméras RTSP (H.264/H.265 enregistrés sans réencodage), dans Home Assistant.
-url: https://github.com/Guiyomee/RustNVR-HomeAssistant/tree/main/rustnvr
+description: Video recorder for RTSP cameras (H.264/H.265 recorded without re-encoding), running inside Home Assistant.
+url: https://github.com/xprezz/RustNVR-HomeAssistant/tree/main/rustnvr
 # The Docker image of RustNVR exists for x86-64 and ARM 64-bit.
 arch:
   - aarch64
@@ -37,8 +37,8 @@ ports:
   8080/tcp: null
   8554/tcp: null
 ports_description:
-  8080/tcp: Interface hors de Home Assistant (HTTP)
-  8554/tcp: Republication RTSP des caméras
+  8080/tcp: Direct web interface outside Home Assistant (HTTP)
+  8554/tcp: RTSP camera restreaming
 options:
   password: ""
   mqtt_enabled: true

@@ -7,7 +7,7 @@ say() { echo "[rustnvr-haos] $*"; }
 
 password=$(jq -r '.password // ""' /data/options.json)
 if [ "${#password}" -lt 8 ]; then
-    say "Mot de passe manquant ou trop court : onglet Configuration de l'app, au moins 8 caractères (compte « admin » de RustNVR)." >&2
+    say "Missing or too short password: set it in the app's Configuration tab with at least 8 characters (RustNVR \"admin\" account)." >&2
     exit 1
 fi
 
@@ -19,20 +19,20 @@ chown rustnvr:rustnvr /config /data /data/rustnvr /media/rustnvr
 # storage and the rest are set in the interface, in /config/*.ui.toml).
 if [ ! -f /config/config.toml ]; then
     cat > /config/config.toml <<'TOML'
-# RustNVR in Home Assistant (made at the first start of the app, kept
+# RustNVR in Home Assistant (created on first start of the app, kept
 # afterwards). All options: config.example.toml in the repository. Cameras,
 # storage destinations, MQTT and AI are set in the interface.
 
 [storage]
-# The recordings in Home Assistant's media folder; another disk or a NAS
-# (Settings → System → Storage → Network storage, « Media ») can be added
-# in RustNVR's Paramètres → Stockage.
+# Recordings in Home Assistant's media folder; another disk or a NAS
+# (Settings → System → Storage → Network storage, "Media") can be added
+# in RustNVR under Settings → Storage.
 recordings_dir = "/media/rustnvr"
-# Database, thumbnails, H.264 copies, exports (in the app's backups).
+# Database, thumbnails, H.264 copies, exports (included in app backups).
 data_dir = "/data/rustnvr"
 
 [web]
-# HTTP: Home Assistant's ingress talks HTTP to the app. The port 8080 opened
+# HTTP: Home Assistant's ingress talks HTTP to the app. Port 8080 opened
 # in the app's Network tab is also HTTP.
 listen = "0.0.0.0:8080"
 static_dir = "/usr/share/rustnvr/web"
@@ -44,15 +44,15 @@ trusted_proxies = ["172.30.32.2"]
 TOML
     chown rustnvr:rustnvr /config/config.toml
     chmod 0600 /config/config.toml
-    say "/config/config.toml créé (enregistrements dans /media/rustnvr)"
+    say "Created /config/config.toml (recordings in /media/rustnvr)"
 fi
 
 # MQTT, from the Configuration tab of the app, written to mqtt.ui.toml at
-# each start (it replaces RustNVR's Paramètres → MQTT). Without a broker
-# address: the Mosquitto of Home Assistant (address and account from the
+# each start (it replaces RustNVR's Settings → MQTT). Without a broker
+# address: Home Assistant's Mosquitto (address and account from the
 # supervisor). Its own client id and topic prefix (`rustnvr-ha` by default):
-# with the id of another RustNVR on the same broker, Mosquitto throws one of
-# them out at each connection of the other.
+# with the id of another RustNVR on the same broker, Mosquitto disconnects
+# one of them whenever the other connects.
 opt() { jq -r ".$1 // empty" /data/options.json; }
 # A TOML string (JSON's quoting is valid TOML).
 toml() { printf '%s' "$1" | jq -Rs .; }
@@ -61,7 +61,7 @@ host=$(opt mqtt_host)
 port=$(opt mqtt_port)
 user=$(opt mqtt_username)
 pass=$(opt mqtt_password)
-from="Configuration de l'app"
+from="app Configuration"
 if [ "${mqtt_on}" = true ] && [ -z "${host}" ]; then
     broker=""
     if [ -n "${SUPERVISOR_TOKEN:-}" ]; then
@@ -72,10 +72,10 @@ if [ "${mqtt_on}" = true ] && [ -z "${host}" ]; then
     port=$(field port)
     user=$(field username)
     pass=$(field password)
-    from="Mosquitto de Home Assistant"
+    from="Home Assistant Mosquitto"
     if [ -z "${host}" ]; then
         mqtt_on=false
-        say "MQTT : pas de broker indiqué ni de Mosquitto dans Home Assistant, MQTT coupé"
+        say "MQTT: no broker configured and Mosquitto not found in Home Assistant; MQTT disabled"
     fi
 fi
 case "${port}" in '' | *[!0-9]*) port=1883 ;; esac
@@ -98,13 +98,13 @@ prefix=$(opt mqtt_topic_prefix)
 chown rustnvr:rustnvr /config/mqtt.ui.toml
 chmod 0600 /config/mqtt.ui.toml
 if [ "${mqtt_on}" = true ]; then
-    say "MQTT : ${from} (${host}:${port}), client « ${client:-rustnvr-ha} », préfixe « ${prefix:-rustnvr-ha} »"
+    say "MQTT: ${from} (${host}:${port}), client \"${client:-rustnvr-ha}\", prefix \"${prefix:-rustnvr-ha}\""
     if [ -n "${pass}" ]; then
         RUSTNVR_MQTT_PASSWORD=${pass}
         export RUSTNVR_MQTT_PASSWORD
     fi
 elif [ "$(jq -r '.mqtt_enabled' /data/options.json)" = false ]; then
-    say "MQTT coupé (Configuration de l'app)"
+    say "MQTT disabled (app Configuration)"
 fi
 
 RUSTNVR_WEB_PASSWORD=${password}

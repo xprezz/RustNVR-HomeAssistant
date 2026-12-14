@@ -1,34 +1,25 @@
-# RustNVR · apps Home Assistant
+# RustNVR · Home Assistant Apps
 
-Les apps Home Assistant de [RustNVR](https://github.com/Guiyomee/RustNVR),
-l'enregistreur vidéo léger pour caméras RTSP.
+Home Assistant apps for [RustNVR](https://github.com/xprezz/RustNVR),
+the lightweight video recorder for RTSP cameras.
 
-| App | Pour qui |
+| App | Who it is for |
 | --- | --- |
-| **[RustNVR](rustnvr/)** (BETA) | RustNVR tourne **dans** Home Assistant OS (mini-PC, NUC, VM, Raspberry Pi 4 ou 5). Interface dans la barre latérale, enregistrements dans Médias, MQTT branché sur Mosquitto. |
-| **[RustNVR Proxy](rustnvr-proxy/)** | RustNVR tourne **ailleurs** (Docker, Proxmox, Debian) : l'app affiche son interface dans la barre latérale. |
+| **[RustNVR](rustnvr/)** (BETA) | RustNVR runs **inside** Home Assistant OS (mini-PC, NUC, VM, Raspberry Pi 4 or 5). Interface in the sidebar, recordings in Media, MQTT connected to Mosquitto. |
+| **[RustNVR Proxy](rustnvr-proxy/)** | RustNVR runs **elsewhere** (Docker, Proxmox, Debian): the app displays its interface in the sidebar. |
 
-## Installer
+## Install
 
-Paramètres → **Apps** → **Magasin d'apps** → ⋮ → **Dépôts**, ajoutez :
+Go to Settings → **Apps** → **App store** → ⋮ → **Repositories**, and add:
 
 ```
-https://github.com/Guiyomee/RustNVR-HomeAssistant
+https://github.com/xprezz/RustNVR-HomeAssistant
 ```
 
-puis installez l'app voulue. Guide complet :
-[wiki de RustNVR](https://github.com/Guiyomee/RustNVR/wiki/FR-Home-Assistant).
+Then install the desired app. Full guide:
+[RustNVR wiki](https://github.com/xprezz/RustNVR/wiki/EN-Home-Assistant).
 
----
+Help and feedback: [Discord](https://discord.gg/6aDKTM6pXY) or
+[issues](https://github.com/xprezz/RustNVR-HomeAssistant/issues).
 
-*English:* Home Assistant apps for [RustNVR](https://github.com/Guiyomee/RustNVR).
-**RustNVR** (beta) runs RustNVR inside Home Assistant OS; **RustNVR Proxy** shows
-the interface of a RustNVR running elsewhere. Add this repository in
-Settings → Apps → App store → ⋮ → Repositories. Guide:
-[wiki](https://github.com/Guiyomee/RustNVR/wiki/EN-Home-Assistant).
-
-Aide et retours : [Discord](https://discord.gg/6aDKTM6pXY) (salon « aide ») ou
-[issues](https://github.com/Guiyomee/RustNVR-HomeAssistant/issues) ·
-*help: Discord or issues, English welcome.*
-
-Licence : [PolyForm Noncommercial 1.0.0](LICENSE), comme RustNVR.
+License: [PolyForm Noncommercial 1.0.0](LICENSE), same as RustNVR.

@@ -1,6 +1,6 @@
 # RustNVR
 
-[RustNVR](https://github.com/Guiyomee/RustNVR) dans Home Assistant : un
-enregistreur vidéo léger pour caméras RTSP (H.264/H.265 enregistrés sans
-réencodage), avec son interface dans la barre latérale. Pour un RustNVR qui
-tourne déjà sur une autre machine, prenez plutôt l'app « RustNVR Proxy ».
+[RustNVR](https://github.com/xprezz/RustNVR) inside Home Assistant: a
+lightweight video recorder for RTSP cameras (H.264/H.265 recorded without
+re-encoding), with its interface in the sidebar. If RustNVR is already running
+on another machine, use the "RustNVR Proxy" app instead.
